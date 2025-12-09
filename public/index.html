@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olympic Trials Qualifiers | USA Speed Skating</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <img src="https://flagcdn.com/us.svg" alt="USA" class="logo-flag">
+                    <div>
+                        <h1>Olympic Trials Qualifiers</h1>
+                        <p class="subtitle">Road to Milano Cortina 2026</p>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="refreshBtn" class="btn btn-secondary">
+                        <span class="material-icons-round">refresh</span> Refresh Data
+                    </button>
+                    <button id="downloadBtn" class="btn btn-primary">
+                        <span class="material-icons-round">download</span> Download Excel
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="mainContent">
+            <div id="loadingState" class="state-view">
+                <div class="loader"></div>
+                <p>Analyzing Performance Data...</p>
+            </div>
+
+            <div id="errorState" class="state-view hidden">
+                <span class="material-icons-round error-icon">error_outline</span>
+                <h2>Data Unavailable</h2>
+                <p id="errorText">Unable to fetch qualifier data.</p>
+                <button onclick="app.init()" class="btn btn-secondary">Try Again</button>
+            </div>
+
+            <div id="dashboardState" class="hidden">
+                <!-- Stats Overview -->
+                <section class="stats-grid">
+                    <div class="stat-card men">
+                        <h3>Men's Qualifiers</h3>
+                        <div class="stat-value" id="countMen">0</div>
+                        <div class="stat-label">Unique Athletes</div>
+                    </div>
+                    <div class="stat-card women">
+                        <h3>Women's Qualifiers</h3>
+                        <div class="stat-value" id="countWomen">0</div>
+                        <div class="stat-label">Unique Athletes</div>
+                    </div>
+                    <div class="stat-card total">
+                        <h3>Total Slots</h3>
+                        <div class="stat-value" id="countSlots">0</div>
+                        <div class="stat-label">Across All Distances</div>
+                    </div>
+                </section>
+
+                <!-- Navigation Tabs -->
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="ev-women">Women's Events</button>
+                    <button class="tab-btn" data-tab="ev-men">Men's Events</button>
+                    <button class="tab-btn" data-tab="ev-audit">Full Audit Log</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="contentArea">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 USA Speed Skating Qualifier High Performance Tool</p>
+            <p class="data-source">Data Source: SpeedSkatingResults.com API</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
